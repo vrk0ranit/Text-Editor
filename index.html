@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>9:16 Card Editor</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Card Editor</h1>
+    <div class="actions">
+      <button id="addTextBtn">+ Add Text</button>
+      <button id="resetPositions">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- LEFT SIDE - SWIPER EDITOR -->
+    <section class="left">
+
+      <div class="swiper-container main-swiper">
+        <div class="swiper-wrapper">
+
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="card" style="background-image:url('assets/bg1.jpg')">
+              <div class="stage">
+                <div class="text-block draggable"
+                     style="left:20%; top:18%; font-family:'Cinzel'; font-size:26px; color:#3b2a1a; line-height:1.1; text-align:center">
+                  WE INVITE YOU AND<br>YOUR FAMILY
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="card" style="background-image:url('assets/bg2.jpg')">
+              <div class="stage"></div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="card" style="background-image:url('assets/bg3.jpg')">
+              <div class="stage"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT SIDE - TEXT CONTROL PANEL -->
+    <aside class="right">
+      <div id="noSelection">No text selected</div>
+
+      <div id="editorPanel" hidden>
+
+        <label>Text</label>
+        <textarea id="textContent" rows="3"></textarea>
+
+        <label>Font</label>
+        <select id="fontFamily">
+          <option value="Cinzel">Cinzel</option>
+          <option value="Lora">Lora</option>
+          <option value="Pacifico">Pacifico</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Arial">Arial</option>
+        </select>
+
+        <div class="grid">
+          <div>
+            <label>Size <span id="fontSizeVal">26</span>px</label>
+            <input type="range" id="fontSize" min="10" max="120" value="26">
+          </div>
+
+          <div>
+            <label>Line <span id="lineHeightVal">1.10</span></label>
+            <input type="range" id="lineHeight" min="8" max="30" value="11">
+          </div>
+        </div>
+
+        <label>Color</label>
+        <input type="color" id="fontColor" value="#3b2a1a">
+
+        <label>Alignment</label>
+        <div class="alignBtns">
+          <button data-align="left">Left</button>
+          <button data-align="center">Center</button>
+          <button data-align="right">Right</button>
+        </div>
+
+        <div class="grid-2">
+          <button id="deleteText" class="danger">Delete</button>
+          <button id="bringFront">Bring Front</button>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>
